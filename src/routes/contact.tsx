@@ -9,6 +9,18 @@ import Footer from "@/components/sections/Footer";
 import { submitContactForm } from "@/lib/supabase";
 import { toast } from "sonner";
 import { DRAFT_KEY } from "@/lib/assistant-knowledge.mjs";
+import { JsonLd } from "@/components/JsonLd";
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ghulamsaklain.dev";
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+    { "@type": "ListItem", position: 2, name: "Contact", item: `${BASE_URL}/contact` },
+  ],
+};
 
 const contactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -212,47 +224,53 @@ function ContactForm() {
 
 export default function ContactPage() {
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-background">
-      <div className="page-banner">
-        <Navbar />
-      </div>
-      <section className="contact-simple" aria-labelledby="contact-heading">
-        <div className="contact-simple__intro">
-          <p className="text-brand text-lg font-medium">Contact</p>
-          <h1 id="contact-heading">Let&apos;s work together.</h1>
-          <p>Have a project in mind? Tell me a little about it.</p>
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-background">
+        <div className="page-banner">
+          <Navbar />
         </div>
-        <div className="contact-simple__grid">
-          <div className="contact-simple__details">
-            <h2>Start a conversation</h2>
-            <p>Reach out directly or send a message using the form.</p>
-            <a href={`mailto:${EMAIL}`}>
-              <Mail size={19} />
-              <span>
-                <small>Email</small>
-                {EMAIL}
-              </span>
-            </a>
-            <a href={`tel:${WHATSAPP_NUMBER}`}>
-              <Phone size={19} />
-              <span>
-                <small>Phone</small>
-                {WHATSAPP_NUMBER}
-              </span>
-            </a>
-            <a href="https://wa.me/923448698452">
-              <MessageCircle size={19} />
-              <span>
-                <small>WhatsApp</small>Send a message
-              </span>
-            </a>
+        <section className="contact-simple" aria-labelledby="contact-heading">
+          <div className="contact-simple__intro">
+            <p className="text-brand text-lg font-medium">Hire a web developer</p>
+            <h1 id="contact-heading">Let&apos;s work together.</h1>
+            <p>
+              Have a project in mind? Whether you need a website, web application, or custom tool, I
+              can help bring your idea to life.
+            </p>
           </div>
-          <div className="contact-simple__form">
-            <ContactForm />
+          <div className="contact-simple__grid">
+            <div className="contact-simple__details">
+              <h2>Start a conversation</h2>
+              <p>Reach out directly or send a message using the form.</p>
+              <a href={`mailto:${EMAIL}`}>
+                <Mail size={19} />
+                <span>
+                  <small>Email</small>
+                  {EMAIL}
+                </span>
+              </a>
+              <a href={`tel:${WHATSAPP_NUMBER}`}>
+                <Phone size={19} />
+                <span>
+                  <small>Phone</small>
+                  {WHATSAPP_NUMBER}
+                </span>
+              </a>
+              <a href="https://wa.me/923448698452">
+                <MessageCircle size={19} />
+                <span>
+                  <small>WhatsApp</small>Send a message
+                </span>
+              </a>
+            </div>
+            <div className="contact-simple__form">
+              <ContactForm />
+            </div>
           </div>
-        </div>
-      </section>
-      <Footer />
-    </main>
+        </section>
+        <Footer />
+      </main>
+    </>
   );
 }

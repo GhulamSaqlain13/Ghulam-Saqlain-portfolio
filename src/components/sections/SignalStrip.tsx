@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
-import { PillButton } from "@/components/Navbar";
-import ApproachVisual from "@/components/ApproachVisual";
+import { PillButton } from "@/components/SiteNavbar";
+import { Check } from "lucide-react";
 
 const CAPABILITIES = [
   {
@@ -15,7 +15,7 @@ const CAPABILITIES = [
     title: "Data-driven decisions",
     text: "Connect the right technology to the problem so the final product supports better decisions.",
   },
-];
+] as const;
 
 const STACK = [
   { label: "React", icon: "react", color: "#61DAFB" },
@@ -56,31 +56,26 @@ export default function SignalStrip({ compact = false }: { compact?: boolean }) 
       </div>
 
       {!compact && (
-        <section className="approach-section py-24 md:py-32">
+        <section className="approach-section py-24 md:py-32" aria-labelledby="approach-heading">
           <div className="approach-section__inner">
-            <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+            <div className="approach-head">
               <Reveal>
                 <p className="text-xl font-medium text-brand md:text-2xl">My Approach</p>
-                <h2 className="mt-5 text-[clamp(2.2rem,4.4vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.035em]">
+                <h2 id="approach-heading" className="approach-title">
                   Smart Strategy
                   <br />
                   Clean Code
                   <br />
-                  Meaningful Growth
+                  <span className="approach-title__accent">Meaningful Growth</span>
                 </h2>
               </Reveal>
-
-              <Reveal delay={100} className="md:pt-3">
-                <p className="text-[clamp(1.2rem,1.9vw,1.6rem)] font-medium leading-snug tracking-[-0.015em]">
+              <Reveal delay={100} className="approach-head__aside">
+                <p>
                   I combine product thinking, design, and full-stack engineering to help your
                   business grow sustainably.
                 </p>
-                <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-                  <p className="text-sm leading-snug text-muted-foreground">
-                    Let&apos;s build your
-                    <br />
-                    product together
-                  </p>
+                <div className="approach-head__cta">
+                  <span>Let&apos;s build your product together</span>
                   <PillButton href="/contact" variant="green">
                     Get in touch
                   </PillButton>
@@ -88,22 +83,102 @@ export default function SignalStrip({ compact = false }: { compact?: boolean }) 
               </Reveal>
             </div>
 
-            <div className="mt-16 grid gap-5 md:mt-20 md:grid-cols-3">
-              {CAPABILITIES.map(({ title, text }, index) => (
-                <Reveal key={title} delay={index * 80}>
-                  <article className="feature-card">
-                    <ApproachVisual variant={index} />
-                    <div className="p-6">
-                      <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            <div className="approach-bento">
+              <Reveal className="approach-bento__item approach-bento__item--main">
+                <article className="approach-card approach-card--main">
+                  <div className="approach-card__art" aria-hidden="true">
+                    <div className="approach-app">
+                      <div className="approach-app__bar">
+                        <span />
+                        <span />
+                        <span />
+                        <i />
+                      </div>
+                      <div className="approach-app__body">
+                        <div className="approach-app__side">
+                          <b />
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                        <div className="approach-app__main">
+                          <div className="approach-app__heading">
+                            <span />
+                            <i />
+                          </div>
+                          <div className="approach-app__tiles">
+                            <span />
+                            <span />
+                            <span />
+                          </div>
+                          <div className="approach-app__rows">
+                            <span />
+                            <span />
+                            <span />
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </article>
-                </Reveal>
-              ))}
+                    <div className="approach-toast">
+                      <span className="approach-toast__check">
+                        <Check size={12} strokeWidth={3} />
+                      </span>
+                      <span className="approach-toast__lines">
+                        <i />
+                        <i />
+                      </span>
+                    </div>
+                    <div className="approach-chip">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  </div>
+                  <CardText {...CAPABILITIES[0]} n="01" />
+                </article>
+              </Reveal>
+
+              <Reveal className="approach-bento__item" delay={80}>
+                <article className="approach-card">
+                  <CardText {...CAPABILITIES[1]} n="02" />
+                  <ol className="approach-steps" aria-label="Process">
+                    {["Idea", "Build", "Launch", "Refine"].map((step) => (
+                      <li key={step} className={step === "Build" ? "is-active" : undefined}>
+                        {step}
+                      </li>
+                    ))}
+                  </ol>
+                </article>
+              </Reveal>
+
+              <Reveal className="approach-bento__item" delay={160}>
+                <article className="approach-card">
+                  <CardText {...CAPABILITIES[2]} n="03" />
+                  <div className="approach-bars" aria-hidden="true">
+                    {[30, 44, 38, 58, 54, 74, 68, 100].map((height, index) => (
+                      <span key={index} style={{ height: `${height}%` }} />
+                    ))}
+                  </div>
+                  <div className="approach-legend" aria-hidden="true">
+                    <span>Measure</span>
+                    <span>Improve</span>
+                  </div>
+                </article>
+              </Reveal>
             </div>
           </div>
         </section>
       )}
     </>
+  );
+}
+
+function CardText({ n, title, text }: { n: string; title: string; text: string }) {
+  return (
+    <div className="approach-card__text">
+      <span className="approach-card__num">{n}</span>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </div>
   );
 }

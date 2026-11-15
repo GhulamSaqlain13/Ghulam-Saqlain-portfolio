@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d9ff"/>
+      <stop offset="100%" style="stop-color:#00ff88"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg1)"/>
+
+  <!-- Browser window -->
+  <rect x="100" y="80" width="1000" height="470" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+
+  <!-- Browser bar -->
+  <rect x="100" y="80" width="1000" height="40" rx="12" fill="#161b22"/>
+  <rect x="100" y="108" width="1000" height="12" fill="#161b22"/>
+  <circle cx="130" cy="100" r="6" fill="#ff5f56"/>
+  <circle cx="154" cy="100" r="6" fill="#ffbd2e"/>
+  <circle cx="178" cy="100" r="6" fill="#27c93f"/>
+  <rect x="300" y="90" width="300" height="20" rx="4" fill="#0d1117"/>
+
+  <!-- Nav -->
+  <rect x="120" y="140" width="960" height="50" fill="#161b22"/>
+  <text x="150" y="172" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="url(#accent1)">BlogPlatform</text>
+  <text x="820" y="172" font-family="system-ui, sans-serif" font-size="14" fill="#8b949e">Home  Posts  Categories  Login</text>
+
+  <!-- Hero section -->
+  <text x="160" y="260" font-family="system-ui, sans-serif" font-size="36" font-weight="bold" fill="#ffffff">Share Your Stories</text>
+  <text x="160" y="300" font-family="system-ui, sans-serif" font-size="16" fill="#8b949e">A modern blogging platform with rich text editing</text>
+  <rect x="160" y="330" width="140" height="40" rx="6" fill="url(#accent1)"/>
+  <text x="190" y="356" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0d1117">Start Writing</text>
+
+  <!-- Blog cards -->
+  <rect x="160" y="400" width="280" height="130" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="180" y="420" width="240" height="12" rx="2" fill="#30363d"/>
+  <rect x="180" y="445" width="200" height="8" rx="2" fill="#21262d"/>
+  <rect x="180" y="460" width="180" height="8" rx="2" fill="#21262d"/>
+  <rect x="180" y="490" width="60" height="20" rx="4" fill="#238636"/>
+
+  <rect x="460" y="400" width="280" height="130" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="480" y="420" width="240" height="12" rx="2" fill="#30363d"/>
+  <rect x="480" y="445" width="200" height="8" rx="2" fill="#21262d"/>
+  <rect x="480" y="460" width="180" height="8" rx="2" fill="#21262d"/>
+  <rect x="480" y="490" width="60" height="20" rx="4" fill="#1f6feb"/>
+
+  <rect x="760" y="400" width="280" height="130" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="780" y="420" width="240" height="12" rx="2" fill="#30363d"/>
+  <rect x="780" y="445" width="200" height="8" rx="2" fill="#21262d"/>
+  <rect x="780" y="460" width="180" height="8" rx="2" fill="#21262d"/>
+  <rect x="780" y="490" width="60" height="20" rx="4" fill="#8957e5"/>
+
+  <!-- Tech badge -->
+  <rect x="900" y="250" width="140" height="100" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="970" y="290" font-family="system-ui, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">Built with</text>
+  <text x="970" y="320" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="url(#accent1)" text-anchor="middle">MERN Stack</text>
+</svg>

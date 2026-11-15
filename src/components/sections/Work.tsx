@@ -8,18 +8,56 @@ type Project = {
   title: string;
   category: string;
   text: string;
+  tech?: string;
   visual: "grid" | "lines" | "blocks" | "arc";
-  href?: string;
+  live?: string;
+  repo?: string;
+  image?: string; // Real screenshot path
 };
 
 const PROJECTS: Project[] = [
+  {
+    n: "viikkonro",
+    title: "Viikko Nro",
+    category: "Web App / Finnish Week Numbers",
+    text: 'A free Finnish site that answers "what week is it?" with ISO 8601 week numbers, week and yearly calendars, printable PDF calendars, public holidays, day-count calculators and open JSON data feeds.',
+    tech: "React 19 · React Router 7 · Vite SSR · Vercel",
+    visual: "grid",
+    live: "https://viikkonro.fi/",
+    repo: "https://github.com/link2dawood/Viikkonro",
+    image: "/case-studies/viikko-nro.png",
+  },
+  {
+    n: "kingdom-revival",
+    title: "Kingdom Revival Ministries",
+    category: "Non-profit Website",
+    text: "The official website of a Christian ministry in Faisalabad, Pakistan, with a donation flow and gift calculator, testimonies, a photo and video gallery, impact figures and featured project pages.",
+    tech: "Next.js · TypeScript · Tailwind CSS · Supabase",
+    visual: "arc",
+    live: "https://kingdomrevivalministries.com/",
+    repo: "https://github.com/link2dawood/kingdom_revival",
+    image: "/case-studies/kingdom-revival.png",
+  },
   {
     n: "forge-nutrition",
     title: "Forge Nutrition",
     category: "E-Commerce / Shopify",
     text: "A Shopify store I built for a nutrition brand, with supplement collections and product discovery organized around wellness goals.",
+    tech: "Shopify · Liquid · Custom Theme",
     visual: "blocks",
-    href: "https://www.forgenutrition.net/",
+    live: "https://www.forgenutrition.net/",
+    image: "/case-studies/forge-nutrition.png",
+  },
+  {
+    n: "numero-semanas",
+    title: "Número Semanas",
+    category: "Web App / Spanish Week Numbers",
+    text: "A week number and calendar site for Spanish-speaking users with ISO 8601 week numbers, holiday countdowns, and yearly calendars.",
+    tech: "React 19 · React Router 7 · Vite SSR · Vercel",
+    visual: "lines",
+    live: "https://numerosemanas.es/",
+    repo: "https://github.com/link2dawood/numero-semanas",
+    image: "/case-studies/numero-semanas.png",
   },
   {
     n: "health-maker",
@@ -27,15 +65,17 @@ const PROJECTS: Project[] = [
     category: "E-Commerce / Shopify",
     text: "A Shopify e-commerce website I built for a wellness brand, featuring supplements, product collections, and online shopping.",
     visual: "arc",
-    href: "https://healthmaker.net/",
+    live: "https://healthmaker.net/",
   },
   {
     n: "fiverr-scam-detector",
     title: "Fiverr Scam Detector",
     category: "Chrome Extension",
-    text: "A Chrome extension I built to help Fiverr users identify potential scams.",
+    text: "A Chrome extension I built to help Fiverr users identify potential scams. It scores chat messages locally with rule-based checks, shows dismissible inline warnings, and stores only risk metadata, never message content.",
+    tech: "Manifest V3 · TypeScript · Next.js · Playwright",
     visual: "grid",
-    href: "https://chromewebstore.google.com/detail/scam-finder-for-fiverr/ahiblloihlolenidljpaophgfmbbjfjn?hl=en",
+    live: "https://chromewebstore.google.com/detail/scam-finder-for-fiverr/ahiblloihlolenidljpaophgfmbbjfjn?hl=en",
+    repo: "https://github.com/Webrise-Solutions/scam-finder-fiverr",
   },
   {
     n: "smart-chat-assistant",
@@ -43,76 +83,66 @@ const PROJECTS: Project[] = [
     category: "Chrome Extension / AI",
     text: "An AI chat assistance extension I built, available on the Chrome Web Store.",
     visual: "lines",
-    href: "https://chromewebstore.google.com/detail/smart-chat-assistant-ai-w/njjbgnflfdchlnihjdcdkmgblmkgnppc",
+    live: "https://chromewebstore.google.com/detail/smart-chat-assistant-ai-w/njjbgnflfdchlnihjdcdkmgblmkgnppc",
   },
   {
-    n: "comfort-and-care",
-    title: "Comfort and Care",
+    n: "viikkonro-extension",
+    title: "Viikko Nro Extension",
+    category: "Browser Extension",
+    text: 'The browser extension for viikkonro.fi: the current ISO week number in the toolbar, a popup with week dates, holiday countdown and school holidays, and a "vk" address-bar keyword. No network requests or analytics.',
+    tech: "WXT · TypeScript · Vitest · Chrome, Edge & Firefox",
+    visual: "grid",
+    repo: "https://github.com/link2dawood/viikkonro-extension",
+  },
+  {
+    n: "webrise",
+    title: "Webrise",
+    category: "Agency Website / Next.js",
+    text: "The website for Webrise Solutions, migrated from a static HTML/CSS/JS site to Next.js while keeping the original design.",
+    tech: "Next.js · TypeScript · Tailwind CSS · Supabase",
+    visual: "blocks",
+    repo: "https://github.com/Webrise-Solutions/webrise",
+  },
+  {
+    n: "blogging-website",
+    title: "Blogging Website",
     category: "Full-Stack Application / MERN",
-    text: "A full-stack application I built using MongoDB, Express.js, React, and Node.js.",
+    text: "A blog platform where users register, write and manage posts with a rich text editor, filter by category and tag, and upload profile pictures, with JWT auth, User/Admin roles and an admin panel for moderation.",
+    tech: "MongoDB · Express · React · Node · Redux Toolkit · Cloudinary",
     visual: "arc",
+    repo: "https://github.com/GhulamSaqlain13/Blogging-Website",
+  },
+  {
+    n: "mern-ecommerce",
+    title: "MERN E-commerce Application",
+    category: "Full-Stack Application / MERN",
+    text: "A full-stack online store built with separate frontend and backend apps.",
+    tech: "MongoDB · Express · React · Node",
+    visual: "blocks",
+    repo: "https://github.com/GhulamSaqlain13/Mern-Stack-Ecommerce-Application",
   },
   {
     n: "eets-travel",
-    title: "Eets Travel",
-    category: "Web Project",
-    text: "Eets Travel, a project I built.",
+    title: "EETS Travel",
+    category: "Web Application / Laravel",
+    text: "A travel management web application.",
+    tech: "PHP · Laravel · DataTables · GitHub Actions",
     visual: "lines",
+    repo: "https://github.com/link2dawood/dev-eetstravel",
+  },
+  {
+    n: "comfort-n-care",
+    title: "Comfort N Care",
+    category: "Full-Stack Application / MERN",
+    text: "A full-stack application I built using MongoDB, Express.js, React, and Node.js.",
+    visual: "blocks",
+    repo: "https://github.com/link2dawood/comfort-n-care",
   },
   {
     n: "ranklocal",
     title: "RankLocal",
     category: "Web Project",
     text: "RankLocal, a project I built.",
-    visual: "grid",
-  },
-  {
-    n: "01",
-    title: "ViikkoNro",
-    category: "Web Product / Utility",
-    text: "A fast and focused digital product designed to make ISO week-number calculations simple and accessible — built for Finland.",
-    visual: "grid",
-  },
-  {
-    n: "02",
-    title: "MERN Job Portal",
-    category: "Full-Stack Web Application",
-    text: "A full-stack recruitment platform connecting employers and job seekers, from posting to application tracking.",
-    visual: "lines",
-  },
-  {
-    n: "03",
-    title: "E-Commerce Platform",
-    category: "E-Commerce",
-    text: "A modern online shopping experience designed around products, customers, and conversion.",
-    visual: "blocks",
-  },
-  {
-    n: "04",
-    title: "Blog Website",
-    category: "Publishing / Content",
-    text: "A modern editorial platform designed for storytelling, publishing, and content discovery with a clean reading experience.",
-    visual: "arc",
-  },
-  {
-    n: "05",
-    title: "AI Knowledge Assistant",
-    category: "AI Product / SaaS",
-    text: "A focused knowledge workspace that turns internal documents into useful answers, summaries, and next actions for teams.",
-    visual: "blocks",
-  },
-  {
-    n: "06",
-    title: "Growth Analytics Dashboard",
-    category: "Data Product",
-    text: "A clear reporting layer for small businesses to connect customer activity, performance, and decisions in one place.",
-    visual: "lines",
-  },
-  {
-    n: "07",
-    title: "Local Services Marketplace",
-    category: "Marketplace / MVP",
-    text: "A practical marketplace concept for discovering trusted local providers, comparing services, and starting a conversation quickly.",
     visual: "grid",
   },
 ];
@@ -127,39 +157,47 @@ function Visual({ p }: { p: Project }) {
           <i />
           <i />
           <span>
-            {p.href ? new URL(p.href).hostname : `${p.title.toLowerCase().replaceAll(" ", "")}.app`}
+            {p.live ? new URL(p.live).hostname : `${p.title.toLowerCase().replaceAll(" ", "")}.app`}
           </span>
         </div>
         <div className="work-device__screen">
-          <div className="work-mock-nav">
-            <strong>{p.title}</strong>
-            <span>Discover &nbsp; About &nbsp; Contact</span>
-          </div>
-          <div className="work-mock-body">
-            <span className="work-mock-label">A BETTER DIGITAL EXPERIENCE</span>
-            <strong>
-              {p.visual === "grid"
-                ? "Make every\nweek count."
-                : p.visual === "lines"
-                  ? "Your next chapter\nstarts here."
-                  : p.visual === "blocks"
-                    ? "Everything you need.\nAll in one place."
-                    : "Stories worth\ngetting lost in."}
-            </strong>
-            <span className="work-mock-copy">Thoughtfully designed. Built around you.</span>
-            <span className="work-mock-button">
-              Explore now <ArrowUpRight size={10} />
-            </span>
-          </div>
-          <div className="work-mock-art">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="work-mock-footer">
-            <span>Simple by design.</span>
-            <span>Made for what’s next ↗</span>
-          </div>
+          {p.image ? (
+            /* Real screenshot */
+            <img src={p.image} alt={`${p.title} screenshot`} className="work-device__screenshot" />
+          ) : (
+            /* Fallback mock content */
+            <>
+              <div className="work-mock-nav">
+                <strong>{p.title}</strong>
+                <span>Discover &nbsp; About &nbsp; Contact</span>
+              </div>
+              <div className="work-mock-body">
+                <span className="work-mock-label">A BETTER DIGITAL EXPERIENCE</span>
+                <strong>
+                  {p.visual === "grid"
+                    ? "Make every\nweek count."
+                    : p.visual === "lines"
+                      ? "Your next chapter\nstarts here."
+                      : p.visual === "blocks"
+                        ? "Everything you need.\nAll in one place."
+                        : "Stories worth\ngetting lost in."}
+                </strong>
+                <span className="work-mock-copy">Thoughtfully designed. Built around you.</span>
+                <span className="work-mock-button">
+                  Explore now <ArrowUpRight size={10} />
+                </span>
+              </div>
+              <div className="work-mock-art">
+                <span />
+                <span />
+                <span />
+              </div>
+              <div className="work-mock-footer">
+                <span>Simple by design.</span>
+                <span>Made for what’s next ↗</span>
+              </div>
+            </>
+          )}
         </div>
       </div>
       <span className="work-device__stand" />
@@ -168,13 +206,20 @@ function Visual({ p }: { p: Project }) {
 }
 
 function ProjectCard({ project }: { project: Project }) {
+  const href = project.live || project.repo || "/contact";
+  const external = Boolean(project.live || project.repo);
+  const action = project.live
+    ? "View live project"
+    : project.repo
+      ? "View source code"
+      : "Discuss this project";
   return (
     <article className="work-card group">
       <Link
-        href={project.href || "/contact"}
-        aria-label={`${project.href ? "Visit" : "Discuss"} ${project.title}`}
-        target={project.href ? "_blank" : undefined}
-        rel={project.href ? "noopener noreferrer" : undefined}
+        href={href}
+        aria-label={`${action}: ${project.title}`}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
         className="work-card__link"
       >
         <Visual p={project} />
@@ -183,27 +228,50 @@ function ProjectCard({ project }: { project: Project }) {
           <ArrowUpRight size={19} aria-hidden="true" />
         </div>
         <p>{project.text}</p>
+        {project.tech && <p className="work-card__tech">{project.tech}</p>}
         <div className="work-card__meta">
           <span className="work-card__tag">{project.category}</span>
           <span className="work-card__action">
-            {project.href ? "View live project" : "Discuss this project"}
+            {action}
             <ArrowUpRight size={13} aria-hidden="true" />
           </span>
         </div>
       </Link>
+      {project.live && project.repo && (
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="work-card__repo"
+          aria-label={`View source code: ${project.title}`}
+        >
+          View source on GitHub
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      )}
     </article>
   );
 }
 
-export default function Work({ limit }: { limit?: number }) {
+export default function Work({
+  limit,
+  standalone = false,
+}: {
+  limit?: number;
+  standalone?: boolean;
+}) {
+  const Heading = standalone ? "h1" : "h2";
   return (
-    <section id="work" className="selected-work">
+    <section id="work" className="selected-work" aria-labelledby="work-heading">
       <div className="mx-auto mb-16 w-full max-w-[1080px] md:mb-24">
         <Reveal>
-          <p className="label-xs">Portfolio</p>
-          <h2 className="mt-8 text-[clamp(2.6rem,8vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.05em]">
+          <p className="label-xs">My portfolio</p>
+          <Heading
+            id="work-heading"
+            className="mt-8 text-[clamp(2.6rem,8vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.05em]"
+          >
             Projects
-          </h2>
+          </Heading>
         </Reveal>
       </div>
       <div className="work-grid">

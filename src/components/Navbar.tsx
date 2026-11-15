@@ -9,6 +9,7 @@ import Logo from "@/components/Logo";
 const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "Work", to: "/work" },
+  { label: "Case Studies", to: "/case-studies" },
   { label: "Services", to: "/services" },
   { label: "About", to: "/about" },
 ];

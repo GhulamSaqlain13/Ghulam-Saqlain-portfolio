@@ -1,4 +1,4 @@
-import { PillButton } from "@/components/Navbar";
+import { PillButton } from "@/components/SiteNavbar";
 
 export default function CTA() {
   return (

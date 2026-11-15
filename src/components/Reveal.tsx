@@ -48,10 +48,7 @@ export default function Reveal({ children, className = "", as = "div" }: RevealP
   }, []);
   const Tag = as as "div";
   return (
-    <Tag
-      ref={ref}
-      className={`reveal-on-scroll is-visible ${className}`}
-    >
+    <Tag ref={ref} className={`reveal-on-scroll is-visible ${className}`}>
       {children}
     </Tag>
   );

@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { PillButton } from "@/components/Navbar";
+import { PillButton } from "@/components/SiteNavbar";
 
 const SERVICES = [
   {

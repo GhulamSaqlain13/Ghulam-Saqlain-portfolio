@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowUp, Mail } from "lucide-react";
 import Logo from "@/components/Logo";
-import { PillButton } from "@/components/Navbar";
+import { PillButton } from "@/components/SiteNavbar";
 
 const NAV = [
   { label: "Home", href: "/" },
   { label: "Selected work", href: "/work" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Services", href: "/services" },
   { label: "About me", href: "/about" },
   { label: "Contact", href: "/contact" },
