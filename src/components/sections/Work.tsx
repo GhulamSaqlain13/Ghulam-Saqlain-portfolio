@@ -90,14 +90,6 @@ const PROJECTS: Project[] = [
     company: "Webrise Solutions",
   },
   {
-    n: "health-maker",
-    title: "Health Maker",
-    category: "E-Commerce / Shopify",
-    text: "A Shopify e-commerce website I built for a wellness brand, featuring supplements, product collections, and online shopping.",
-    visual: "arc",
-    live: "https://healthmaker.net/",
-  },
-  {
     n: "fiverr-scam-detector",
     title: "Fiverr Scam Detector",
     category: "Chrome Extension",
@@ -181,24 +173,6 @@ const PROJECTS: Project[] = [
 ];
 
 function Visual({ p }: { p: Project }) {
-  // If project has a real screenshot, show clean image without device mockup
-  if (p.image) {
-    return (
-      <div className="work-preview work-preview--screenshot" aria-hidden="true">
-        <img
-          src={p.image}
-          {...coverImageProps(p.image)}
-          sizes="(min-width: 768px) 40vw, 80vw"
-          alt={`${p.title} screenshot`}
-          loading="lazy"
-          decoding="async"
-          className="work-preview__image"
-        />
-      </div>
-    );
-  }
-
-  // Fallback: device mockup for projects without screenshots
   return (
     <div className={`work-preview work-preview--${p.visual}`} aria-hidden="true">
       <span className="work-preview__word">{p.title.split(" ")[0]}</span>
@@ -212,35 +186,51 @@ function Visual({ p }: { p: Project }) {
           </span>
         </div>
         <div className="work-device__screen">
-          <div className="work-mock-nav">
-            <strong>{p.title}</strong>
-            <span>Discover &nbsp; About &nbsp; Contact</span>
-          </div>
-          <div className="work-mock-body">
-            <span className="work-mock-label">A BETTER DIGITAL EXPERIENCE</span>
-            <strong>
-              {p.visual === "grid"
-                ? "Make every\nweek count."
-                : p.visual === "lines"
-                  ? "Your next chapter\nstarts here."
-                  : p.visual === "blocks"
-                    ? "Everything you need.\nAll in one place."
-                    : "Stories worth\ngetting lost in."}
-            </strong>
-            <span className="work-mock-copy">Thoughtfully designed. Built around you.</span>
-            <span className="work-mock-button">
-              Explore now <ArrowUpRight size={10} />
-            </span>
-          </div>
-          <div className="work-mock-art">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="work-mock-footer">
-            <span>Simple by design.</span>
-            <span>Made for what’s next ↗</span>
-          </div>
+          {p.image ? (
+            /* Real screenshot */
+            <img
+              src={p.image}
+              {...coverImageProps(p.image)}
+              sizes="(min-width: 768px) 40vw, 80vw"
+              alt={`${p.title} screenshot`}
+              loading="lazy"
+              decoding="async"
+              className="work-device__screenshot"
+            />
+          ) : (
+            /* Fallback mock content */
+            <>
+              <div className="work-mock-nav">
+                <strong>{p.title}</strong>
+                <span>Discover &nbsp; About &nbsp; Contact</span>
+              </div>
+              <div className="work-mock-body">
+                <span className="work-mock-label">A BETTER DIGITAL EXPERIENCE</span>
+                <strong>
+                  {p.visual === "grid"
+                    ? "Make every\nweek count."
+                    : p.visual === "lines"
+                      ? "Your next chapter\nstarts here."
+                      : p.visual === "blocks"
+                        ? "Everything you need.\nAll in one place."
+                        : "Stories worth\ngetting lost in."}
+                </strong>
+                <span className="work-mock-copy">Thoughtfully designed. Built around you.</span>
+                <span className="work-mock-button">
+                  Explore now <ArrowUpRight size={10} />
+                </span>
+              </div>
+              <div className="work-mock-art">
+                <span />
+                <span />
+                <span />
+              </div>
+              <div className="work-mock-footer">
+                <span>Simple by design.</span>
+                <span>Made for what’s next ↗</span>
+              </div>
+            </>
+          )}
         </div>
       </div>
       <span className="work-device__stand" />

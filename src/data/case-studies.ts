@@ -434,61 +434,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     order: 6,
   },
   {
-    slug: "health-maker",
-    title: "Health Maker",
-    client: "Health Maker",
-    role: "Full-Stack Developer",
-    industry: "E-Commerce / Health & Wellness",
-    services: ["E-Commerce Development", "Shopify", "UX Design"],
-    techStack: ["Shopify", "Liquid", "JavaScript", "Custom Theme"],
-    timeline: "3 weeks",
-    liveUrl: "https://healthmaker.net/",
-
-    seoTitle: "Shopify Wellness Store Case Study",
-    seoDescription:
-      "How I built a Shopify e-commerce store for Health Maker with supplement collections, product filtering, and mobile-optimized shopping.",
-    primaryKeyword: "Shopify wellness store",
-    secondaryKeywords: [
-      "health supplements e-commerce",
-      "Shopify store development",
-      "wellness brand website",
-    ],
-
-    coverImage: "/case-studies/health-maker.svg",
-    coverImageAlt: "Health Maker e-commerce store showing wellness supplements and products",
-
-    outcome: "A Shopify wellness store with intuitive product discovery and seamless checkout",
-    problem:
-      "Health Maker needed an online store to sell their wellness supplements. They wanted a clean, trustworthy design that would appeal to health-conscious customers and make it easy to browse their product range.",
-    approach:
-      "I focused on building trust through clean design and clear product information. The store needed to feel premium while remaining accessible, with easy navigation between supplement categories.",
-    solution:
-      "A custom Shopify store with organized product collections, detailed product pages with supplement facts, mobile-first responsive design, and streamlined checkout process.",
-    features: [
-      {
-        title: "Product Collections",
-        description: "Supplements organized by category for easy browsing and discovery",
-      },
-      {
-        title: "Mobile Shopping",
-        description: "Fully responsive design optimized for mobile shoppers",
-      },
-      {
-        title: "Quick Checkout",
-        description: "Streamlined purchase flow to reduce cart abandonment",
-      },
-    ],
-
-    results: [
-      { value: "3 weeks", label: "Delivered in" },
-      { value: "3", label: "Key features" },
-      { value: "Shopify", label: "Platform" },
-    ],
-
-    featured: true,
-    order: 7,
-  },
-  {
     slug: "fiverr-scam-detector",
     title: "Fiverr Scam Detector",
     client: "Webrise Solutions",
