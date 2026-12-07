@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { getCaseStudies } from "@/data/case-studies";
+import { coverImageProps } from "@/lib/images";
 
 export default function FeaturedCaseStudies() {
   const featured = getCaseStudies({ featured: true, limit: 3 });
@@ -33,8 +34,11 @@ export default function FeaturedCaseStudies() {
                 <div className="case-study-card__image">
                   <img
                     src={study.coverImage}
+                    {...coverImageProps(study.coverImage)}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     alt={study.coverImageAlt}
                     loading={index === 0 ? "eager" : "lazy"}
+                    decoding="async"
                     className="case-study-card__thumbnail"
                   />
                 </div>

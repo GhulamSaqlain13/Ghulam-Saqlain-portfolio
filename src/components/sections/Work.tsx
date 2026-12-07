@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { PillButton } from "@/components/Navbar";
+import { coverImageProps } from "@/lib/images";
 
 type Project = {
   n: string;
@@ -13,7 +14,10 @@ type Project = {
   live?: string;
   repo?: string;
   image?: string; // Real screenshot path
+  company?: string; // Company I built it at (omit for independent work)
 };
+
+const ROLE = "Full-Stack Developer";
 
 const PROJECTS: Project[] = [
   {
@@ -25,7 +29,8 @@ const PROJECTS: Project[] = [
     visual: "grid",
     live: "https://viikkonro.fi/",
     repo: "https://github.com/link2dawood/Viikkonro",
-    image: "/case-studies/viikko-nro.png",
+    image: "/case-studies/viikko-nro.webp",
+    company: "Webrise Solutions",
   },
   {
     n: "kingdom-revival",
@@ -36,7 +41,8 @@ const PROJECTS: Project[] = [
     visual: "arc",
     live: "https://kingdomrevivalministries.com/",
     repo: "https://github.com/link2dawood/kingdom_revival",
-    image: "/case-studies/kingdom-revival.png",
+    image: "/case-studies/kingdom-revival.webp",
+    company: "Webrise Solutions",
   },
   {
     n: "forge-nutrition",
@@ -46,7 +52,8 @@ const PROJECTS: Project[] = [
     tech: "Shopify · Liquid · Custom Theme",
     visual: "blocks",
     live: "https://www.forgenutrition.net/",
-    image: "/case-studies/forge-nutrition.png",
+    image: "/case-studies/forge-nutrition.webp",
+    company: "Webrise Solutions",
   },
   {
     n: "numero-semanas",
@@ -57,7 +64,30 @@ const PROJECTS: Project[] = [
     visual: "lines",
     live: "https://numerosemanas.es/",
     repo: "https://github.com/link2dawood/numero-semanas",
-    image: "/case-studies/numero-semanas.png",
+    image: "/case-studies/numero-semanas.webp",
+    company: "Webrise Solutions",
+  },
+  {
+    n: "weeknr-date",
+    title: "Weeknr.date",
+    category: "Web App / Dutch Week Numbers",
+    text: "A Dutch week number site with live week display, year progress stats, holiday countdowns, and interactive calendars.",
+    tech: "React 19 · React Router 7 · Vite SSR · Vercel",
+    visual: "grid",
+    live: "https://weeknr.date/",
+    image: "/case-studies/weeknr-date.webp",
+    company: "Webrise Solutions",
+  },
+  {
+    n: "quanto-prendo-netto",
+    title: "Quanto Prendo Netto",
+    category: "Web App / Italian Salary Calculator",
+    text: "An Italian net salary calculator with 2026 IRPEF rates, showing exact take-home pay with INPS, IRPEF and regional tax breakdown.",
+    tech: "React 19 · React Router 7 · Vite SSR · Vercel",
+    visual: "blocks",
+    live: "https://quantoprendonetto.it/",
+    image: "/case-studies/quanto-prendo-netto.webp",
+    company: "Webrise Solutions",
   },
   {
     n: "health-maker",
@@ -76,6 +106,7 @@ const PROJECTS: Project[] = [
     visual: "grid",
     live: "https://chromewebstore.google.com/detail/scam-finder-for-fiverr/ahiblloihlolenidljpaophgfmbbjfjn?hl=en",
     repo: "https://github.com/Webrise-Solutions/scam-finder-fiverr",
+    company: "Webrise Solutions",
   },
   {
     n: "smart-chat-assistant",
@@ -102,6 +133,7 @@ const PROJECTS: Project[] = [
     tech: "Next.js · TypeScript · Tailwind CSS · Supabase",
     visual: "blocks",
     repo: "https://github.com/Webrise-Solutions/webrise",
+    company: "Webrise Solutions",
   },
   {
     n: "blogging-website",
@@ -137,6 +169,7 @@ const PROJECTS: Project[] = [
     text: "A full-stack application I built using MongoDB, Express.js, React, and Node.js.",
     visual: "blocks",
     repo: "https://github.com/link2dawood/comfort-n-care",
+    company: "Webrise Solutions",
   },
   {
     n: "ranklocal",
@@ -148,6 +181,24 @@ const PROJECTS: Project[] = [
 ];
 
 function Visual({ p }: { p: Project }) {
+  // If project has a real screenshot, show clean image without device mockup
+  if (p.image) {
+    return (
+      <div className="work-preview work-preview--screenshot" aria-hidden="true">
+        <img
+          src={p.image}
+          {...coverImageProps(p.image)}
+          sizes="(min-width: 768px) 40vw, 80vw"
+          alt={`${p.title} screenshot`}
+          loading="lazy"
+          decoding="async"
+          className="work-preview__image"
+        />
+      </div>
+    );
+  }
+
+  // Fallback: device mockup for projects without screenshots
   return (
     <div className={`work-preview work-preview--${p.visual}`} aria-hidden="true">
       <span className="work-preview__word">{p.title.split(" ")[0]}</span>
@@ -161,43 +212,35 @@ function Visual({ p }: { p: Project }) {
           </span>
         </div>
         <div className="work-device__screen">
-          {p.image ? (
-            /* Real screenshot */
-            <img src={p.image} alt={`${p.title} screenshot`} className="work-device__screenshot" />
-          ) : (
-            /* Fallback mock content */
-            <>
-              <div className="work-mock-nav">
-                <strong>{p.title}</strong>
-                <span>Discover &nbsp; About &nbsp; Contact</span>
-              </div>
-              <div className="work-mock-body">
-                <span className="work-mock-label">A BETTER DIGITAL EXPERIENCE</span>
-                <strong>
-                  {p.visual === "grid"
-                    ? "Make every\nweek count."
-                    : p.visual === "lines"
-                      ? "Your next chapter\nstarts here."
-                      : p.visual === "blocks"
-                        ? "Everything you need.\nAll in one place."
-                        : "Stories worth\ngetting lost in."}
-                </strong>
-                <span className="work-mock-copy">Thoughtfully designed. Built around you.</span>
-                <span className="work-mock-button">
-                  Explore now <ArrowUpRight size={10} />
-                </span>
-              </div>
-              <div className="work-mock-art">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="work-mock-footer">
-                <span>Simple by design.</span>
-                <span>Made for what’s next ↗</span>
-              </div>
-            </>
-          )}
+          <div className="work-mock-nav">
+            <strong>{p.title}</strong>
+            <span>Discover &nbsp; About &nbsp; Contact</span>
+          </div>
+          <div className="work-mock-body">
+            <span className="work-mock-label">A BETTER DIGITAL EXPERIENCE</span>
+            <strong>
+              {p.visual === "grid"
+                ? "Make every\nweek count."
+                : p.visual === "lines"
+                  ? "Your next chapter\nstarts here."
+                  : p.visual === "blocks"
+                    ? "Everything you need.\nAll in one place."
+                    : "Stories worth\ngetting lost in."}
+            </strong>
+            <span className="work-mock-copy">Thoughtfully designed. Built around you.</span>
+            <span className="work-mock-button">
+              Explore now <ArrowUpRight size={10} />
+            </span>
+          </div>
+          <div className="work-mock-art">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="work-mock-footer">
+            <span>Simple by design.</span>
+            <span>Made for what’s next ↗</span>
+          </div>
         </div>
       </div>
       <span className="work-device__stand" />
@@ -229,6 +272,10 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
         <p>{project.text}</p>
         {project.tech && <p className="work-card__tech">{project.tech}</p>}
+        <p className="work-card__tech">
+          {ROLE}
+          {project.company && ` · ${project.company}`}
+        </p>
         <div className="work-card__meta">
           <span className="work-card__tag">{project.category}</span>
           <span className="work-card__action">

@@ -6,6 +6,8 @@ import Navbar, { PillButton } from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
 import Reveal from "@/components/Reveal";
 import { getCaseStudyBySlug, getCaseStudies, getAdjacentStudies } from "@/data/case-studies";
+import { coverImageProps, coverShareImage } from "@/lib/images";
+import { SITE_URL } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -37,9 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `/case-studies/${study.slug}`,
       images: [
         {
-          url: study.coverImage,
-          width: 1200,
-          height: 630,
+          url: coverShareImage(study.coverImage),
           alt: study.coverImageAlt,
         },
       ],
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title: study.seoTitle,
       description: study.seoDescription,
-      images: [study.coverImage],
+      images: [coverShareImage(study.coverImage)],
     },
     alternates: {
       canonical: `/case-studies/${study.slug}`,
@@ -72,7 +72,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
     "@type": "Article",
     headline: study.title,
     description: study.seoDescription,
-    image: study.coverImage,
+    image: coverShareImage(study.coverImage),
     author: {
       "@type": "Person",
       name: "Ghulam Saqlain",
@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://ghulamsaklain.com/case-studies/${study.slug}`,
+      "@id": `${SITE_URL}/case-studies/${study.slug}`,
     },
     breadcrumb: {
       "@type": "BreadcrumbList",
@@ -92,19 +92,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://ghulamsaklain.com",
+          item: SITE_URL,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Case Studies",
-          item: "https://ghulamsaklain.com/case-studies",
+          item: `${SITE_URL}/case-studies`,
         },
         {
           "@type": "ListItem",
           position: 3,
           name: study.title,
-          item: `https://ghulamsaklain.com/case-studies/${study.slug}`,
+          item: `${SITE_URL}/case-studies/${study.slug}`,
         },
       ],
     },
@@ -143,6 +143,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <div className="case-study-meta-item">
                   <dt>Client</dt>
                   <dd>{study.client}</dd>
+                </div>
+                <div className="case-study-meta-item">
+                  <dt>My Role</dt>
+                  <dd>
+                    {study.role}
+                    {study.company && ` at ${study.company}`}
+                  </dd>
                 </div>
                 <div className="case-study-meta-item">
                   <dt>Industry</dt>
@@ -186,6 +193,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <Reveal delay={180} className="case-study-hero__cover">
             <img
               src={study.coverImage}
+              {...coverImageProps(study.coverImage)}
+              sizes="(min-width: 1440px) 1360px, 100vw"
+              fetchPriority="high"
               alt={study.coverImageAlt}
               className="case-study-hero__image"
             />

@@ -5,7 +5,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
 import Reveal from "@/components/Reveal";
 import { getCaseStudies, getServices, getIndustries } from "@/data/case-studies";
+import { coverImageProps } from "@/lib/images";
 import CaseStudyFilters from "./CaseStudyFilters";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Case Studies | Ghulam Saqlain – Web Development Projects",
@@ -29,7 +31,7 @@ const jsonLd = {
   "@type": "CollectionPage",
   name: "Case Studies",
   description: "Detailed case studies of web development projects by Ghulam Saqlain",
-  url: "https://ghulamsaklain.com/case-studies",
+  url: `${SITE_URL}/case-studies`,
   breadcrumb: {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -37,13 +39,13 @@ const jsonLd = {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://ghulamsaklain.com",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Case Studies",
-        item: "https://ghulamsaklain.com/case-studies",
+        item: `${SITE_URL}/case-studies`,
       },
     ],
   },
@@ -95,8 +97,11 @@ export default function CaseStudiesPage() {
                 <div className="case-study-card__image">
                   <img
                     src={study.coverImage}
+                    {...coverImageProps(study.coverImage)}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     alt={study.coverImageAlt}
                     loading={index < 3 ? "eager" : "lazy"}
+                    decoding="async"
                     className="case-study-card__thumbnail"
                   />
                 </div>

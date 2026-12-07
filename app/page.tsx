@@ -11,8 +11,9 @@ import Footer from "@/components/sections/Footer";
 import FAQ from "@/components/sections/FAQ";
 import { getFAQSchema } from "@/data/faq-data";
 import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ghulamsaklain.dev";
+const BASE_URL = SITE_URL;
 
 const personSchema = {
   "@context": "https://schema.org",

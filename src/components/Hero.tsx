@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Navbar, { PillButton } from "@/components/Navbar";
 import Link from "next/link";
-import portrait from "@/assets/me-Photoroom.png";
+import portrait from "@/assets/me-Photoroom.webp";
 
 const FOCUS = ["Business Websites", "Web Applications", "E-Commerce", "MVP Development"];
 

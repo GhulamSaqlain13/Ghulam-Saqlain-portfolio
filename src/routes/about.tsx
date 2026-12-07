@@ -1,10 +1,11 @@
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import Footer from "@/components/sections/Footer";
-import portrait from "@/assets/me-Photoroom.png";
+import portrait from "@/assets/me-Photoroom.webp";
 import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ghulamsaklain.dev";
+const BASE_URL = SITE_URL;
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

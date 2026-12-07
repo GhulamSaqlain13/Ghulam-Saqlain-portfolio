@@ -1,7 +1,8 @@
 import AboutPage from "@/routes/about";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ghulamsaklain.dev";
+const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
   title: "Freelance Web Developer – About Me",

@@ -3,8 +3,9 @@ import Services from "@/components/sections/Services";
 import ServicesFAQ from "@/components/sections/ServicesFAQ";
 import Footer from "@/components/sections/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ghulamsaklain.dev";
+const BASE_URL = SITE_URL;
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

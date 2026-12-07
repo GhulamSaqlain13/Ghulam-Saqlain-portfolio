@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import portrait from "@/assets/me-Photoroom.png";
+import portrait from "@/assets/me-Photoroom.webp";
 
 export default function About() {
   return (

@@ -2,8 +2,9 @@ import Navbar from "@/components/Navbar";
 import Work from "@/components/sections/Work";
 import Footer from "@/components/sections/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ghulamsaklain.dev";
+const BASE_URL = SITE_URL;
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

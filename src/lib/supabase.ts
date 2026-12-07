@@ -1,64 +1,42 @@
-import { createClient, SupabaseClient } from "@supabase/supabase-js";
-
-let supabaseInstance: SupabaseClient | null = null;
-
-export function getSupabaseClient(): SupabaseClient | null {
-  // Only initialize on client side
-  if (typeof window === "undefined") {
-    return null;
-  }
-
-  if (!supabaseInstance) {
-    // Next.js embeds public environment variables when accessed directly.
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-    if (!supabaseUrl || !supabaseAnonKey) {
-      console.warn("Supabase credentials are missing. Please check your .env.local file.");
-      return null;
-    }
-
-    supabaseInstance = createClient(supabaseUrl, supabaseAnonKey);
-  }
-
-  return supabaseInstance;
-}
-
 export interface ContactFormData {
   name: string;
   email: string;
   phone: string;
   subject: string;
   message: string;
-  createdAt?: string;
 }
 
 export async function submitContactForm(data: ContactFormData) {
+  const web3formsKey = process.env["NEXT_PUBLIC_WEB3FORMS_KEY"];
+
+  if (!web3formsKey) {
+    console.error("Web3Forms key not configured");
+    throw new Error("Unable to submit form. Please try again or contact via WhatsApp.");
+  }
+
   try {
-    const client = getSupabaseClient();
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: web3formsKey,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        subject: data.subject,
+        message: data.message,
+        from_name: "Portfolio Contact Form",
+      }),
+    });
 
-    if (!client) {
-      console.error("Supabase client not available");
-      throw new Error("Unable to submit form. Please try again or contact via WhatsApp.");
-    }
+    const result = await response.json();
 
-    const { data: result, error } = await client
-      .from("contacts")
-      .insert([
-        {
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          subject: data.subject,
-          message: data.message,
-          created_at: new Date().toISOString(),
-        },
-      ])
-      .select();
-
-    if (error) {
-      console.error("Supabase error:", error);
-      throw error;
+    if (!result.success) {
+      console.error("Web3Forms error:", result);
+      throw new Error(result.message || "Failed to send message");
     }
 
     return { success: true, data: result };

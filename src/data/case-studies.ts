@@ -30,6 +30,8 @@ export type CaseStudy = {
   // Basic info
   title: string;
   client: string;
+  role: string; // My role on the project
+  company?: string; // Company I built it at (omit for independent work)
   industry: string;
   services: string[];
   techStack: string[];
@@ -78,7 +80,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "viikko-nro",
     title: "Viikko Nro",
-    client: "Personal Project",
+    client: "Webrise Solutions",
+    role: "Full-Stack Developer",
+    company: "Webrise Solutions",
     industry: "Productivity / Utilities",
     services: ["Web Application", "UX Design", "SEO"],
     techStack: ["React 19", "React Router 7", "Vite SSR", "Vercel"],
@@ -91,7 +95,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     primaryKeyword: "Finnish week number calculator",
     secondaryKeywords: ["ISO 8601 week numbers", "Finnish calendar app", "React SSR application"],
 
-    coverImage: "/case-studies/viikko-nro.png",
+    coverImage: "/case-studies/viikko-nro.webp",
     coverImageAlt: "Viikko Nro web application showing Finnish week numbers and calendar",
     screenshots: ["/case-studies/viikko-nro/home.webp", "/case-studies/viikko-nro/calendar.webp"],
 
@@ -140,6 +144,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "kingdom-revival",
     title: "Kingdom Revival Ministries",
     client: "Kingdom Revival Ministries",
+    role: "Full-Stack Developer",
+    company: "Webrise Solutions",
     industry: "Non-profit / Religious",
     services: ["Website Design", "Web Development", "Donation System"],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
@@ -152,7 +158,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     primaryKeyword: "non-profit website development",
     secondaryKeywords: ["church website design", "donation system integration", "ministry website"],
 
-    coverImage: "/case-studies/kingdom-revival.png",
+    coverImage: "/case-studies/kingdom-revival.webp",
     coverImageAlt:
       "Kingdom Revival Ministries website showing donation calculator and impact figures",
 
@@ -200,6 +206,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "forge-nutrition",
     title: "Forge Nutrition",
     client: "Forge Nutrition",
+    role: "Full-Stack Developer",
+    company: "Webrise Solutions",
     industry: "E-Commerce / Health & Wellness",
     services: ["E-Commerce Development", "Shopify", "UX Design"],
     techStack: ["Shopify", "Liquid", "JavaScript", "Custom Theme"],
@@ -216,7 +224,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Shopify custom development",
     ],
 
-    coverImage: "/case-studies/forge-nutrition.png",
+    coverImage: "/case-studies/forge-nutrition.webp",
     coverImageAlt: "Forge Nutrition e-commerce store showing supplement product collections",
 
     outcome: "A Shopify store with goal-based product discovery and streamlined checkout",
@@ -257,7 +265,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "numero-semanas",
     title: "Número Semanas",
-    client: "Personal Project",
+    client: "Webrise Solutions",
+    role: "Full-Stack Developer",
+    company: "Webrise Solutions",
     industry: "Productivity / Utilities",
     services: ["Web Application", "UX Design", "SEO", "Localization"],
     techStack: ["React 19", "React Router 7", "Vite SSR", "Vercel"],
@@ -270,7 +280,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     primaryKeyword: "Spanish week number calculator",
     secondaryKeywords: ["número de semana", "calendario semanal", "React SSR application"],
 
-    coverImage: "/case-studies/numero-semanas.png",
+    coverImage: "/case-studies/numero-semanas.webp",
     coverImageAlt: "Número Semanas web application showing Spanish week numbers and calendar",
 
     outcome:
@@ -310,9 +320,124 @@ export const CASE_STUDIES: CaseStudy[] = [
     order: 4,
   },
   {
+    slug: "weeknr-date",
+    title: "Weeknr.date",
+    client: "Webrise Solutions",
+    role: "Full-Stack Developer",
+    company: "Webrise Solutions",
+    industry: "Productivity / Utilities",
+    services: ["Web Application", "UX Design", "SEO", "Localization"],
+    techStack: ["React 19", "React Router 7", "Vite SSR", "Vercel"],
+    timeline: "2 weeks",
+    liveUrl: "https://weeknr.date/",
+
+    seoTitle: "Dutch Week Number App Case Study",
+    seoDescription:
+      "How I built weeknr.date – a Dutch week number calculator with ISO 8601 support, holiday countdowns, and yearly calendars.",
+    primaryKeyword: "Dutch week number calculator",
+    secondaryKeywords: ["weeknummer", "Nederlandse kalender", "React SSR application"],
+
+    coverImage: "/case-studies/weeknr-date.webp",
+    coverImageAlt: "Weeknr.date web application showing Dutch week numbers and calendar",
+
+    outcome:
+      "A Dutch-language week number site with live week display, holiday countdowns, and interactive calendars",
+    problem:
+      "Dutch users needed a localized week number tool with proper Dutch formatting, public holidays, and an intuitive interface. Existing solutions lacked modern design and comprehensive features.",
+    approach:
+      "Building on the proven architecture from viikkonro.fi and numerosemanas.es, I adapted the application for Dutch audiences with full localization, Dutch public holidays, and region-specific features.",
+    solution:
+      "A fully localized Dutch week number application with ISO 8601 week numbers, monthly calendars, year progress stats (day of year, percentage complete, days to weekend), and upcoming holiday countdowns.",
+    features: [
+      {
+        title: "Live Week Display",
+        description: "Real-time week number display with day and date in Dutch formatting",
+      },
+      {
+        title: "Dutch Public Holidays",
+        description: "Integrated Dutch holidays with countdown to next event (e.g., Eerste kerstdag)",
+      },
+      {
+        title: "Year Progress Stats",
+        description: "Day of year, percentage complete, days to weekend, and days to new year",
+      },
+      {
+        title: "Interactive Calendar",
+        description: "Monthly calendar view with week numbers and holiday highlighting",
+      },
+    ],
+
+    results: [
+      { value: "2 weeks", label: "Delivered in" },
+      { value: "4", label: "Key features" },
+      { value: "100%", label: "Mobile responsive" },
+    ],
+
+    featured: true,
+    order: 5,
+  },
+  {
+    slug: "quanto-prendo-netto",
+    title: "Quanto Prendo Netto",
+    client: "Webrise Solutions",
+    role: "Full-Stack Developer",
+    company: "Webrise Solutions",
+    industry: "Finance / Utilities",
+    services: ["Web Application", "UX Design", "SEO", "Financial Calculator"],
+    techStack: ["React 19", "React Router 7", "Vite SSR", "Vercel"],
+    timeline: "3 weeks",
+    liveUrl: "https://quantoprendonetto.it/",
+
+    seoTitle: "Italian Net Salary Calculator Case Study",
+    seoDescription:
+      "How I built quantoprendonetto.it – an Italian net salary calculator with 2026 IRPEF rates, INPS contributions, and regional tax calculations.",
+    primaryKeyword: "Italian net salary calculator",
+    secondaryKeywords: ["calcolo stipendio netto", "IRPEF 2026", "calcolatore RAL"],
+
+    coverImage: "/case-studies/quanto-prendo-netto.webp",
+    coverImageAlt: "Quanto Prendo Netto web application showing Italian salary calculator with breakdown",
+
+    outcome:
+      "An Italian net salary calculator that shows exact take-home pay with full tax breakdown in under a minute",
+    problem:
+      "Italian employees struggle to understand their actual take-home pay due to complex tax calculations including INPS contributions, IRPEF brackets, regional and municipal taxes, and various deductions.",
+    approach:
+      "I built a calculator that simplifies the complex Italian tax system into an intuitive interface. Users enter their RAL (gross annual salary) and instantly see their net monthly income with a complete breakdown.",
+    solution:
+      "A comprehensive Italian salary calculator with 2026 IRPEF rates, showing net salary, INPS contributions, IRPEF tax, and regional additions. Features a visual pie chart breakdown and monthly/yearly figures.",
+    features: [
+      {
+        title: "2026 IRPEF Rates",
+        description: "Updated tax calculations using the latest Italian IRPEF brackets and rates",
+      },
+      {
+        title: "Complete Tax Breakdown",
+        description: "Shows INPS contributions, IRPEF, and additional regional/municipal taxes",
+      },
+      {
+        title: "Visual Salary Chart",
+        description: "Pie chart showing percentage of gross salary as net vs. deductions",
+      },
+      {
+        title: "Monthly & Annual View",
+        description: "Displays both monthly take-home (13 months) and annual net figures",
+      },
+    ],
+
+    results: [
+      { value: "3 weeks", label: "Delivered in" },
+      { value: "4", label: "Key features" },
+      { value: "100%", label: "Mobile responsive" },
+    ],
+
+    featured: true,
+    order: 6,
+  },
+  {
     slug: "health-maker",
     title: "Health Maker",
     client: "Health Maker",
+    role: "Full-Stack Developer",
     industry: "E-Commerce / Health & Wellness",
     services: ["E-Commerce Development", "Shopify", "UX Design"],
     techStack: ["Shopify", "Liquid", "JavaScript", "Custom Theme"],
@@ -361,12 +486,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
 
     featured: true,
-    order: 5,
+    order: 7,
   },
   {
     slug: "fiverr-scam-detector",
     title: "Fiverr Scam Detector",
-    client: "Personal Project",
+    client: "Webrise Solutions",
+    role: "Full-Stack Developer",
+    company: "Webrise Solutions",
     industry: "Productivity / Security",
     services: ["Chrome Extension", "Product Development", "UX Design"],
     techStack: ["Manifest V3", "TypeScript", "Next.js", "Playwright"],
@@ -422,12 +549,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
 
     featured: true,
-    order: 6,
+    order: 8,
   },
   {
     slug: "blogging-website",
     title: "Blogging Website",
     client: "Personal Project",
+    role: "Full-Stack Developer",
     industry: "Content / Publishing",
     services: ["Full-Stack Development", "API Development", "Authentication"],
     techStack: ["MongoDB", "Express.js", "React", "Node.js", "Redux Toolkit", "Cloudinary"],
@@ -481,12 +609,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
 
     featured: true,
-    order: 7,
+    order: 9,
   },
   {
     slug: "mern-ecommerce",
     title: "MERN E-commerce Application",
     client: "Personal Project",
+    role: "Full-Stack Developer",
     industry: "E-Commerce / Retail",
     services: ["Full-Stack Development", "API Development", "Payment Integration"],
     techStack: ["MongoDB", "Express.js", "React", "Node.js"],
@@ -540,12 +669,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
 
     featured: true,
-    order: 8,
+    order: 10,
   },
   {
     slug: "comfort-n-care",
     title: "Comfort N Care",
     client: "Comfort N Care",
+    role: "Full-Stack Developer",
+    company: "Webrise Solutions",
     industry: "Healthcare / Services",
     services: ["Full-Stack Development", "API Development", "Database Design"],
     techStack: ["MongoDB", "Express.js", "React", "Node.js"],
@@ -598,7 +729,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
 
     featured: true,
-    order: 9,
+    order: 11,
   },
 ];
 
